@@ -1,26 +1,259 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------
+   1. Couleurs Selahair
+   --------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --marble: #0c0b0c;           /* fond noir */
+  --white: #f7f3f4;            /* texte */
+  --soft: #c9bfc3;             /* texte secondaire */
+  --pink: #f0509e;             /* boutons, filets, liens */
+  --pink-foreground: #160810;  /* texte sur le rose */
+  --surface: #151315;          /* cartes */
+  --line: #3a3537;             /* bordures */
+
+  /* Jetons utilisés par les composants shadcn (ui/) */
+  --background: var(--marble);
+  --foreground: var(--white);
+  --card: var(--surface);
+  --card-foreground: var(--white);
+  --popover: var(--surface);
+  --popover-foreground: var(--white);
+  --primary: var(--pink);
+  --primary-foreground: var(--pink-foreground);
+  --secondary: #232123;
+  --secondary-foreground: var(--white);
+  --muted: #232123;
+  --muted-foreground: var(--soft);
+  --accent: #2a1620;
+  --accent-foreground: var(--white);
+  --destructive: #e5484d;
+  --border: var(--line);
+  --input: #ffffff40;
+  --ring: var(--pink);
+  --radius: 0.75rem;
 }
 
+/* ---------------------------------------------------------
+   2. Thème Tailwind (classes bg-pink, font-display, etc.)
+   --------------------------------------------------------- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pink: var(--pink);
+  --color-soft: var(--soft);
+  --color-surface: var(--surface);
+
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;     /* texte */
+  --font-display: var(--font-bodoni), Georgia, serif;             /* nom, titres */
+  --font-script: var(--font-pinyon), cursive;                     /* devise */
+  --font-heading: var(--font-display);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------
+   3. Base
+   --------------------------------------------------------- */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; }
+}
+
+/* ---------------------------------------------------------
+   4. Page d'accueil
+   Hors @layer pour passer devant les classes Tailwind du Button.
+   --------------------------------------------------------- */
+.background {
+  flex: 1;
+  background: radial-gradient(ellipse at 70% 20%, #1c1a1c, var(--marble) 60%);
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Deux colonnes : photos à gauche, texte à droite */
+.first-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 24px;
+  min-height: 100svh;
+}
+
+/* Photos (colonne de gauche) : grille 2 x 2, bord blanc, légèrement inclinées.
+   Pour les rapprocher ou les écarter, changez seulement --overlap. */
+.first-section-left {
+  --overlap: -36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  /* Taille de la grille : jusqu'à 640px, sans dépasser la hauteur de l'écran */
+  max-width: min(640px, 50svh);
+  margin: 0 auto;
+}
+
+.first-section-left__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 18px 30px -12px #000;
+  transform: rotate(-5deg);
+  transition: transform 0.3s;
+}
+
+/* 2e et 4e photo : décalées vers la gauche, inclinées dans l'autre sens */
+.first-section-left__photo:nth-child(even) {
+  margin-left: var(--overlap);
+  margin-top: 24px;
+  transform: rotate(5deg);
+}
+
+/* 3e et 4e photo : remontées sous la rangée du dessus */
+.first-section-left__photo:nth-child(n + 3) {
+  margin-top: var(--overlap);
+}
+
+.first-section-left__photo:hover {
+  position: relative;
+  z-index: 1;
+  transform: rotate(0) scale(1.04);
+}
+
+/* Texte */
+.first-section-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.first-section-right__title1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 8vw, 104px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px #ffffff40;
+}
+
+.first-section-right__title2 {
+  font-family: var(--font-script);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.first-section-right hr {
+  width: 180px;
+  border: 0;
+  border-top: 3px solid var(--pink);
+}
+
+.first-section-right__p {
+  max-width: 40ch;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.55;
+}
+
+.first-section-right__CTA__button {
+  height: auto;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--pink-foreground);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.first-section-right__CTA {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Bouton secondaire « Voir la carte » : contour blanc */
+.first-section-right__CTA__button--ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid var(--white);
+  font-weight: 500;
+}
+
+.first-section-right__CTA__button--ghost:hover {
+  background: #ffffff14;
+}
+
+/* Ligne « Calais et ses alentours · sur rendez-vous uniquement » */
+.first-section-right__place {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--soft);
+}
+
+/* Mobile : photos en rangée au-dessus du texte */
+@media (max-width: 760px) {
+  .first-section {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 24px;
+  }
+
+  .first-section-left {
+    --overlap: -12px;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 100%;
+  }
+
+  .first-section-left__photo,
+  .first-section-left__photo:nth-child(n + 3) {
+    margin-top: 0;
+  }
+
+  .first-section-left__photo:nth-child(odd):not(:first-child) {
+    margin-left: var(--overlap);
+  }
+
+  .first-section-left__photo:nth-child(even) {
+    margin-top: 12px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  .first-section-left__photo { transition: none; }
 }
